@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Задачи</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h1>Задачи</h1>
+<h2 id="form-title">Новая задача</h2>
+
+<form id="form">
+  <label>Название <input id="title" required></label>
+  <label>Описание <textarea id="desc"></textarea></label>
+  <label>Статус
+    <select id="status">
+      <option value="new">Новая</option>
+      <option value="in_progress">В работе</option>
+      <option value="done">Выполнена</option>
+    </select>
+  </label>
+  <label>Тип задачи
+    <select id="timing-type">
+      <option value="">Без срока</option>
+      <option value="single">Разовая</option>
+      <option value="recurring">Периодическая</option>
+    </select>
+  </label>
+
+  <fieldset id="single-block" class="hidden">
+    <legend>Разовая задача</legend>
+    <label>Время выполнения <input id="run-at" type="datetime-local"></label>
+    <label>Дедлайн <input id="deadline-at" type="datetime-local"></label>
+  </fieldset>
+
+  <fieldset id="recurring-block" class="hidden">
+    <legend>Периодическая задача</legend>
+    <label>Длительность одного выполнения
+      <div class="duration-row">
+        <input id="duration-val" type="number" min="1" placeholder="30">
+        <select id="duration-unit">
+          <option value="min">мин</option>
+          <option value="hour">ч</option>
+          <option value="day">дн</option>
+        </select>
+      </div>
+    </label>
+
+    <div id="rules-list"></div>
+
+    <div class="add-rule-row">
+      <select id="rule-type-select">
+        <option value="daily">Каждые N дней</option>
+        <option value="weekly">День недели</option>
+        <option value="monthly">Число месяца</option>
+        <option value="yearly">Дата в году</option>
+        <option value="dates">Конкретные даты</option>
+        <option value="evenodd">Чётные/нечётные дни</option>
+      </select>
+      <button type="button" id="btn-add-rule">+ Добавить правило</button>
+    </div>
+  </fieldset>
+
+  <div id="error"></div>
+  <div class="btn-row">
+    <button type="submit">Сохранить</button>
+    <button type="button" id="btn-cancel" class="hidden">Отмена</button>
+  </div>
+</form>
+
+<hr>
+<ul id="task-list"></ul>
+
+<script src="config.js" onerror="void 0"></script>
+<script type="module" src="main.js"></script>
+</body>
+</html>
